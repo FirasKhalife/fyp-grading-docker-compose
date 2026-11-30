@@ -150,7 +150,7 @@ services:
 
   redis:
     <<: *base
-    image: redis:8.10.3-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3
+    image: redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
     user: '999:1000'   # redis
     # Only the gateway's rate-limit buckets: nothing worth persisting.
     command: [sh, -c, 'exec redis-server --requirepass "$$REDIS_PASSWORD" --save "" --appendonly no --maxmemory 48mb --maxmemory-policy allkeys-lru']
@@ -369,7 +369,7 @@ services:
   cloudflared:
     <<: *base
     profiles: [tunnel]
-    image: cloudflare/cloudflared:2026.11.1@sha256:e613aadbc2d9511785d2e67a86b0c8ac18dd63a3f9af0d06faf04cbfdcb35f2d
+    image: cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
     # The tunnel's public hostname routes everything to http://edge:8080 (set by OpenTofu in fyp-grading-iac/live/tofu).
     command: [tunnel, --no-autoupdate, --metrics, 0.0.0.0:2000, run]
     environment:
