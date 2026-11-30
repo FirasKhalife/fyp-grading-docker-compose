@@ -11,7 +11,7 @@
 #
 # Built, scanned, signed and pushed by CI (job "Images") as ghcr.io/firaskhalife/fyp-grading-mongo:<this version>.
 # Dependabot bumps the base within MongoDB 7.0: a new major version needs a feature-compatibility upgrade first.
-FROM mongo:7.0.48@sha256:884c055bff8b7144ca44830d01826facd3083b33c4dea44b94a1476c62de3c32
+FROM mongo:7.0.48@sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1
 
 RUN rm -f /usr/local/bin/gosu /js-yaml.js \
  && rm -rf /opt/js-yaml \
