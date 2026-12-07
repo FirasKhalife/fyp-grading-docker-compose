@@ -188,6 +188,9 @@ jobs:
           else
             echo "tag=$(sed -n 's/^FROM [^:[:space:]]*:\([^@[:space:]]*\).*/\1/p' "$CONTEXT/Dockerfile" | head -n 1)" >> "$GITHUB_OUTPUT"
           fi
+          # The Postgres image's apk upgrade layer is keyed on the date: without it the build cache keeps serving the
+          # layer from the first build, and Alpine's later fixes never reach the image.
+          echo "upgrade-date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
@@ -206,6 +209,7 @@ jobs:
           platforms: linux/amd64
           load: true
           tags: ${{ env.IMAGE }}:scan
+          build-args: UPGRADE_DATE=${{ steps.version.outputs.upgrade-date }}
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,scope=${{ matrix.name }},mode=max
 
@@ -245,6 +249,7 @@ jobs:
           provenance: mode=max
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: UPGRADE_DATE=${{ steps.version.outputs.upgrade-date }}
           cache-from: type=gha,scope=${{ matrix.name }}
 
       - if: env.PUSH == 'true'
