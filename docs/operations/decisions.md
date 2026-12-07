@@ -7,6 +7,23 @@ all of them: **an always-on demo a visitor can open with one click, at the cost 
 run safely, with the code in public.** The hosting study behind the first two is
 [PHASE1-REPORT.md](../project/PHASE1-REPORT.md).
 
+## The public demo in the browser, on Vercel (7 December 2026)
+
+**Chosen:** serve the frontend's offline build (MSW answers the API in the browser, from each visitor's own copy of
+the demo data in `localStorage`, reset at midnight Paris time) as a static site on Vercel's free plan, and stop the
+server. Cloudflare keeps the DNS: `assay` is a DNS-only CNAME to Vercel.
+
+**Considered:** keeping the VPS (about €14 a month for a demo a few people a month open); a Next.js rewrite with API
+routes, so the Network tab would show calls to a server (the server would have nowhere to keep a visitor's changes,
+so the browser would still hold them; more code to fake a backend that the README says isn't there); a separate demo
+repository (every UI change twice). Moving the DNS to Vercel too (one dashboard, but a nameserver move, and
+Cloudflare leaves room for a future app that needs more than a static host).
+
+**Trade-off:** the public demo no longer runs the services, Keycloak or the databases; the mock serves every
+operation of the same API contract, and the browser suite passes on it, but "Sign in with username" (Keycloak) is
+gone. The full stack runs locally with `./run-demo.sh`, and the server setup below can be brought back as it was.
+The sections below are the decisions behind that server.
+
 ## One VPS instead of a cloud platform
 
 **Chosen:** one 8 GB VPS running the whole stack with Docker Compose.

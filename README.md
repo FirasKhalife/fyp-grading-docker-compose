@@ -7,8 +7,9 @@ Runs **Assay**, the final-year-project grading platform, on one machine:
 - Postgres, MongoDB, RabbitMQ and Redis
 - optional Prometheus, Grafana and Loki
 
-How the pieces fit together, and how a grade flows through them: [docs/architecture.md](docs/architecture.md). How
-the live demo at https://assay.firaskhalife.dev is hosted, delivered and run: [docs/operations/](docs/operations/README.md).
+How the pieces fit together, and how a grade flows through them: [docs/architecture.md](docs/architecture.md). The
+public demo at https://assay.firaskhalife.dev is the frontend's offline build on Vercel (the API is answered in the
+browser); how the full stack was hosted on a server before that, and can be again: [docs/operations/](docs/operations/README.md).
 
 ## Try it in one command
 
@@ -48,7 +49,7 @@ random local passwords (git-ignored).
 | `./run-demo.sh reset` | Stop it and delete all its data |
 
 `EDGE_PORT=9000 ./run-demo.sh` uses another port on the first run, and `ASSAY_TAG=<short sha>` pins a release. It
-runs the same hardened production compose as the live demo (`docker-compose/prod/`), from the images CI publishes
+runs the same hardened production compose the live server ran (`docker-compose/prod/`), from the images CI publishes
 to `ghcr.io/firaskhalife/`.
 
 ## Layout
@@ -68,7 +69,7 @@ to `ghcr.io/firaskhalife/`.
 | `docker-compose/prod/` | Production: a standalone compose for one 8 GB host that pulls the published images, with memory limits, health checks, one edge (`edge.nginx.conf`) and secrets from a git-ignored `.env` ([docs/deploy-hardening.md](docs/deploy-hardening.md)) |
 | `contract/openapi.yaml` | The OpenAPI contract shared by the frontend and the services |
 | `docs/` | Architecture, and running it in production |
-| `docs/operations/` | How the live demo is hosted, delivered and run, and why: [summary and glossary](docs/operations/README.md), hosting, CI/CD, the runbook, the decisions |
+| `docs/operations/` | How the full stack was hosted, delivered and run on a server, and why (the public demo is on Vercel since Dec 2026): [summary and glossary](docs/operations/README.md), hosting, CI/CD, the runbook, the decisions |
 | `docs/project/` | The product brief, decisions, the hosting study, the Phase 2 plan and the design canvas ([index](docs/project/README.md)) |
 
 ## Develop: build from source

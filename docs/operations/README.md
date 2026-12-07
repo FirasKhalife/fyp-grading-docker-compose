@@ -1,8 +1,14 @@
 # Running Assay in production: the summary
 
-Assay is live at **https://assay.firaskhalife.dev**. This folder explains how it gets there and stays there: where
-each piece is hosted, what happens between a merged pull request and the live site, how to deploy and operate it,
-and why it is built this way. This page is the short version and the glossary; the other pages go into detail.
+> **Since 7 December 2026 the public demo is not served from here.** https://assay.firaskhalife.dev is the
+> frontend's offline build on Vercel: a static site where the API is answered in the browser (MSW) from each
+> visitor's own copy of the demo data, for free. A server cost money for nothing a visitor could see. This page
+> describes how the full stack was hosted from 21 Nov to 7 Dec 2026; the code for it is kept and works
+> (`hosting = "tunnel"` in `fyp-grading-iac/live/tofu`), and the full stack runs locally with `./run-demo.sh`.
+
+This folder explains how the full stack was hosted and run at **https://assay.firaskhalife.dev**: where
+each piece was hosted, what happened between a merged pull request and the live site, how to deploy and operate it,
+and why it was built this way. This page is the short version and the glossary; the other pages go into detail.
 
 | Page | For | What's in it |
 |---|---|---|
