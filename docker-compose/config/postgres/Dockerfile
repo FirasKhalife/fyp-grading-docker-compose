@@ -11,7 +11,10 @@ FROM postgres:16.16-alpine3.24@sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e
 
 # apk upgrade: Alpine's security fixes that came out after the pinned base was built (libxml2 2.13.9-r3,
 # CVE-2026-86144, was the first). Patch releases within Alpine 3.24 only, so the binaries stay the same version.
-RUN apk upgrade --no-cache \
+# CI passes the day's date as UPGRADE_DATE, so the build cache can't serve an older upgrade layer.
+ARG UPGRADE_DATE=unset
+RUN echo "apk upgrade on $UPGRADE_DATE" \
+ && apk upgrade --no-cache \
  && rm -f /usr/local/bin/gosu /usr/local/bin/su-exec
 
 USER 70:70
