@@ -2,6 +2,12 @@
 
 [← summary](README.md)
 
+> **Since 7 December 2026 the public demo is not served from here.** https://assay.firaskhalife.dev is the
+> frontend's offline build on Vercel: a static site where the API is answered in the browser (MSW) from each
+> visitor's own copy of the demo data, for free. A server cost money for nothing a visitor could see. This page
+> describes how the full stack was hosted from 21 Nov to 7 Dec 2026; the code for it is kept and works
+> (`hosting = "tunnel"` in `fyp-grading-iac/live/tofu`), and the full stack runs locally with `./run-demo.sh`.
+
 | Piece | Where | Cost |
 |---|---|---|
 | Source code | GitHub, public repositories under `FirasKhalife` | free |
@@ -11,6 +17,7 @@
 | DNS, TLS, the tunnel | Cloudflare, free plan, zone `firaskhalife.dev` | free |
 | The domain | `firaskhalife.dev`, registered at Name.com | the yearly renewal |
 | The portfolio | `firaskhalife.dev` itself, on Vercel; it links to the demo | free tier |
+| The public demo (since 7 Dec 2026) | The frontend's offline build, a separate Vercel project; `assay` is a DNS-only CNAME to it in Cloudflare | free tier |
 
 ## The server
 

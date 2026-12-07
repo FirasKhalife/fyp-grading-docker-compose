@@ -2,6 +2,12 @@
 
 [← summary](README.md)
 
+> **Since 7 December 2026 the public demo is not served from here.** https://assay.firaskhalife.dev is the
+> frontend's offline build on Vercel: a static site where the API is answered in the browser (MSW) from each
+> visitor's own copy of the demo data, for free. A server cost money for nothing a visitor could see. This page
+> describes how the full stack was hosted from 21 Nov to 7 Dec 2026; the code for it is kept and works
+> (`hosting = "tunnel"` in `fyp-grading-iac/live/tofu`), and the full stack runs locally with `./run-demo.sh`.
+
 The full step-by-step guide, from an empty account to a running server, is
 [`fyp-grading-iac/live/README.md`](https://github.com/FirasKhalife/fyp-grading-iac/blob/master/live/README.md). This
 page is the operator's view: what you need, where things are, and the commands you will actually use.
