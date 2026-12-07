@@ -19,9 +19,9 @@ The weekly cross-repo job checks out every service and confirms that the code th
 package, `checkstyle.xml`, the `Dockerfile`, the payload fixtures) is identical everywhere, and that each service's
 committed seed is exactly what the generator produces.
 
-**Dependabot** opens pull requests every Monday for Maven, npm, base images (digests), compose images and the
-GitHub Actions themselves. They go through the same CI, so a dependency update is tested and scanned like any other
-change.
+Dependencies are pinned (Maven, npm, base images and compose images by digest, the GitHub Actions by commit SHA)
+and updated by hand, through the same CI, so a dependency update is tested and scanned like any other change.
+Dependabot ran here until December 2026 and was removed: its weekly pull requests outweighed their value for a demo.
 
 ## How an image is built
 

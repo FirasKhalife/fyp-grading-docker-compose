@@ -39,10 +39,10 @@ docker compose up -d --wait   # add --profile tunnel to run cloudflared in the s
   don't have it.
 - **Pinned.** Third-party images, and the derived database images, are pinned to an exact version and digest
   (`redis:8.4.8-alpine@sha256:…`, `fyp-grading-postgres:16.16-alpine3.24@sha256:…`); CI fails on one that isn't.
-  Dependabot (`docker-compose` ecosystem) proposes updates weekly, and bumps the derived images' bases within their
-  major version (a new major can't open the existing volumes without a migration). A derived image update is two
-  steps: Dependabot bumps the `FROM` in `config/postgres` or `config/mongo`, `master` CI publishes the new version
-  tag, and Dependabot then proposes its tag and digest for `prod/compose.yml`.
+  They are updated by hand, and the derived images' bases only within their major version (a new major can't open
+  the existing volumes without a migration). A derived image update is two steps: bump the `FROM` in
+  `config/postgres` or `config/mongo`, `master` CI publishes the new version tag, then pin its tag and digest in
+  `prod/compose.yml`.
 
 ## 2. One way in: the edge
 
@@ -161,7 +161,7 @@ Check on the host with `docker stats --no-stream`: a container that stays above 
   HIGH or CRITICAL finding that has a fix, then, from the default branch only, push with an SBOM and max-mode
   provenance and sign with cosign (keyless, GitHub OIDC). Findings that can't be fixed yet are listed in each repo's
   `.trivyignore` with a reason and an expiry date. Actions are pinned by commit SHA, base images by digest, and
-  Dependabot proposes updates for both, Maven and npm weekly.
+  both are updated by hand, like Maven and npm.
 
 Before and after, measured the same way as the memory table (start-up = Spring's "process running for"; Keycloak's
 "started in"):
@@ -192,9 +192,9 @@ Keycloak image; the others are scanned by hand:
 | **fyp-grading-mongo 7.0.48** | **0** | | used in production |
 | rabbitmq 4.2.9-alpine | 0 | | |
 | redis 8.4.8-alpine | 0 | | |
-| cloudflared 2026.11.1 | 1 (`x/net`) | the binary itself | the latest release; fixed by the next one (Dependabot). Only in the `tunnel` profile |
+| cloudflared 2026.11.1 | 1 (`x/net`) | the binary itself | the latest release; fixed by the next one. Only in the `tunnel` profile |
 
 Options weighed for the databases: newer upstream tags (no change: the findings are in `gosu` and the tools, not the
 database), Bitnami (its free images stopped updating in 2025) and Chainguard (free only as `latest`, so the major
-version can change under the data volume). A derived image is one `RUN rm` on top of the official image: Dependabot
-bumps its `FROM`, and CI rebuilds, scans and signs it.
+version can change under the data volume). A derived image is one `RUN rm` on top of the official image: a bump of its
+`FROM` makes CI rebuild, scans and signs it.
