@@ -1,5 +1,5 @@
 # Keycloak with the Assay realm (personas, roles, the SPA client) imported on first start.
-# The base is pinned by digest; Dependabot proposes updates.
+# The base is pinned by digest and updated by hand.
 FROM quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3 AS builder
 ENV KC_DB=postgres KC_HEALTH_ENABLED=true KC_METRICS_ENABLED=true
 # No account console or account REST API: the demo accounts are shared, so nobody may edit them. /realms/*/account

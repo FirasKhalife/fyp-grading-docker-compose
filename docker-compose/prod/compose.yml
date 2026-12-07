@@ -13,7 +13,7 @@
 #   tmpfs mounts or the named volumes), no Linux capabilities and no privilege escalation.
 # - Memory: every container has a limit (table in docs/deploy-hardening.md). They add up to 5.4 GiB, which leaves
 #   about 2.5 GB of the 8 GB for the OS, Docker and the page cache. The JVMs size their heap from the limit.
-# - Third-party images are pinned to an exact version and digest (Dependabot proposes updates). Postgres and MongoDB
+# - Third-party images are pinned to an exact version and digest (updated by hand). Postgres and MongoDB
 #   are the official images minus gosu and unused tools, built and signed by this repo's CI (config/postgres,
 #   config/mongo) and tagged with the upstream version. Every secret comes from .env (see .env.example); a missing
 #   one stops `up`.

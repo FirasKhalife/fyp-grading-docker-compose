@@ -6,7 +6,7 @@
 # same binaries, same entrypoint, same environment variables.
 #
 # Built, scanned, signed and pushed by CI (job "Images") as ghcr.io/firaskhalife/fyp-grading-postgres:<this version>.
-# Dependabot bumps the base within Postgres 16: a new major version needs a dump and restore of the data volumes.
+# Bump the base within Postgres 16 only: a new major version needs a dump and restore of the data volumes.
 FROM postgres:16.16-alpine3.24@sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2e
 
 # apk upgrade: Alpine's security fixes that came out after the pinned base was built (libxml2 2.13.9-r3,
